@@ -4,9 +4,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Single HTML](https://img.shields.io/badge/distribution-single%20HTML-0ea5e9)](https://ttomohisa.github.io/htmlapps-presentation-remote/)
 
-[English README](README.md)
+[English README](README.md) · [简体中文版 README](README.zh.md)
 
-現在のリリース：**v1.1.3**。変更内容は[CHANGELOG.md](CHANGELOG.md)をご覧ください。
+現在のリリース：**v1.2.0**。変更内容は[CHANGELOG.md](CHANGELOG.md)をご覧ください。
 
 手元のPPTX / PDFをPCのブラウザーで開き、スマホをWebRTCリモコンとして使えるプレゼンツールです。資料ファイル本体をアップロードせずに利用できます。
 

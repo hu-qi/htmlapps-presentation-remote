@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 - 2026-12-08
+
+- Add Simplified Chinese as a third UI language across every `data-i18n*` string, the Help dialog, and the QR pairing panel. The header language button now cycles Japanese → English → Simplified Chinese.
+- Default to Simplified Chinese when the browser language starts with `zh`, keep Japanese for `ja`, and fall back to English otherwise. A saved choice still wins over the browser language.
+- Add `README.zh.md` and `docs/*.zh.md`, aligned with the existing English and Japanese documents.
+- Add `scripts/test-i18n-zh.mjs` and extend the header-language regression to all three languages.
+
 ## 1.1.3 - 2026-11-15
 
 - Fill the complete controls row at 721–1040px by using two columns for the remaining Present and Session cards; avoid the blank third column left after relocating compatibility details.

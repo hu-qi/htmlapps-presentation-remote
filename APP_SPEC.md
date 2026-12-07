@@ -12,10 +12,10 @@ The application is local-first and account-free. The selected deck stays on the 
 
 ## 2. Release target
 
-- Version: `1.1.3`
+- Version: `1.2.0`
 - One-file readable build: `dist/index.html`
 - One-file self-extracting build: `dist/index.self-extract.html`
-- Japanese and English in the same HTML.
+- Japanese, English and Simplified Chinese in the same HTML. The header language button cycles ja → en → zh → ja.
 - Intended hosting: GitHub Pages or another static host, while still supporting direct `file://` opening for the core presenter flow.
 
 ## 3. Primary flows
@@ -301,12 +301,12 @@ Help dialog:
 - The native Help modal has a viewport-bounded height with dynamic viewport and safe-area support. Its heading and Close button remain visible while only the Help body scrolls.
 - The document root and body do not scroll while any native modal is open. Dismissal removes that CSS-only lock without changing page scroll position or dialog handlers.
 - Close, Escape and backdrop dismissal remain available. The closed Help dialog stays hidden, and pairing, slide-jump and development dialogs keep their existing layouts and behavior.
-- Verify Japanese and English at desktop, narrow-phone and short 393×252 viewports: read the final Help item, keep Close visible, reject outside scroll movement, then dismiss and reopen; normal page scrolling must resume after dismissal.
+- Verify Japanese, English and Simplified Chinese at desktop, narrow-phone and short 393×252 viewports: read the final Help item, keep Close visible, reject outside scroll movement, then dismiss and reopen; normal page scrolling must resume after dismissal.
 
 ## 14. Accessibility
 
 - All controls have accessible names.
-- The header language button shows the target language as `EN` / `JA`, with its accessible name and tooltip localized to the current UI language. Help and Close also have localized names/tooltips. The no-deck-upload badge and direct control/preview/speaker-note transfer disclosure remain unchanged.
+- The header language button shows the next target language as `EN` / `简中` / `日`, cycling `ja → en → zh → ja`, with its accessible name and tooltip localized to the current UI language (`英語に切り替え` / `Switch to Simplified Chinese` / `切换到日语`). Help and Close also have localized names/tooltips. The no-deck-upload badge and direct control/preview/speaker-note transfer disclosure remain unchanged.
 - Visible keyboard focus.
 - Dialog focus is restored when closed.
 - Status changes use polite live regions.

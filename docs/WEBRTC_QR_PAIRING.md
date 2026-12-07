@@ -148,7 +148,7 @@ pairing.destroy();
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `language` | `'ja'` | `'ja'` or `'en'` |
+| `language` | `'ja'` | `'ja'`, `'en'` or `'zh'` |
 | `iceGatherTimeoutMs` | `15000` | Maximum wait for complete ICE gathering |
 | `answerAutoRetryLimit` | `3` | Pre-connect Answer regeneration attempts |
 | `qrChunkSize` | `175` | Characters per QR page |

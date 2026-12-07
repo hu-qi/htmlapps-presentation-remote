@@ -16,6 +16,12 @@ function extract(name){
  assert.ok(end>=start,`Production function ${name} is complete`);
  return lines.slice(start,end+1).join('\n');
 }
+// The three-language cycle and its visible/accessible labels are the contract
+// shared by applyI18n and the click handler.
+const buttonText={ja:'EN',en:'简中',zh:'日'};
+const buttonLabel={ja:'英語に切り替え',en:'Switch to Simplified Chinese',zh:'切换到日语'};
+const nextLang={ja:'en',en:'zh',zh:'ja'};
+const documentLang={ja:'ja',en:'en',zh:'zh-CN'};
 function harness(lang){
  const nodes=[],byId=new Map(),saved=new Map();
  // Only real markup preceding application JavaScript is used to create elements.
@@ -51,30 +57,30 @@ function harness(lang){
  vm.runInContext(presentation?'applyI18n()':'applyLanguage()',ctx);
  return {ctx,$,saved,copy:key=>nodes.find(el=>el.dataset.i18n===key)?.textContent};
 }
-for(const lang of ['en','ja']){
- test(`${lang}: language target uses EN/JA and a localized accessible name and tooltip`,()=>{
+for(const lang of ['en','ja','zh']){
+ test(`${lang}: language target uses EN/日/简中 and a localized accessible name and tooltip`,()=>{
   const h=harness(lang),button=h.$('#languageButton');
-  assert.equal(button.textContent,lang==='ja'?'EN':'JA');
-  const label=lang==='ja'?'英語に切り替え':'Switch to Japanese';
-  assert.equal(button.getAttribute('aria-label'),label);
-  assert.equal(button.title,label);
-  assert.equal(h.ctx.document.documentElement.lang,lang);
+  assert.equal(button.textContent,buttonText[lang]);
+  assert.equal(button.getAttribute('aria-label'),buttonLabel[lang]);
+  assert.equal(button.title,buttonLabel[lang]);
+  assert.equal(h.ctx.document.documentElement.lang,documentLang[lang]);
  });
  test(`${lang}: Help and Close controls stay localized`,()=>{
   const h=harness(lang),help=h.$('#helpButton'),close=h.$('#closeHelpButton');
-  const helpLabel=lang==='ja'?'使い方と注意事項':'How to use & notes';
+  const helpLabel=lang==='ja'?'使い方と注意事項':lang==='zh'?'使用说明与注意事项':'How to use & notes';
   assert.equal(help.getAttribute('aria-label'),helpLabel);assert.equal(help.title,helpLabel);
-  const closeLabel=lang==='ja'?'閉じる':'Close';
+  const closeLabel=lang==='ja'?'閉じる':lang==='zh'?'关闭':'Close';
   assert.equal(close.getAttribute('aria-label'),closeLabel);assert.equal(close.title,closeLabel);
  });
- test(`${lang}: repeated actual language clicks update and save the target label`,()=>{
+ test(`${lang}: repeated actual language clicks cycle ja → en → zh and save the target label`,()=>{
   const h=harness(lang),button=h.$('#languageButton');let current=lang;
   for(let i=0;i<4;i++){
-   button.events.click();current=current==='ja'?'en':'ja';
-   assert.equal(h.ctx.document.documentElement.lang,current);
+   button.events.click();current=nextLang[current];
+   assert.equal(h.ctx.state.lang,current);
+   assert.equal(h.ctx.document.documentElement.lang,documentLang[current]);
    assert.equal(h.saved.get(`${app.slug}:language`),current);
-   assert.equal(button.textContent,current==='ja'?'EN':'JA');
-   assert.equal(button.getAttribute('aria-label'),current==='ja'?'英語に切り替え':'Switch to Japanese');
+   assert.equal(button.textContent,buttonText[current]);
+   assert.equal(button.getAttribute('aria-label'),buttonLabel[current]);
    assert.equal(button.title,button.getAttribute('aria-label'));
   }
  });
@@ -82,7 +88,7 @@ for(const lang of ['en','ja']){
   const h=harness(lang),help=h.copy('helpPrivacyBody');
   assert.equal(h.copy('privacyBadge'),undefined,'redundant privacy badge is not part of the landing screen');
   assert.match(help,/WebRTC/);assert.match(help,/STUN/);assert.match(help,/TURN/);
-  if(presentation){assert.match(help,lang==='ja'?/低解像度プレビュー/:/low-resolution current\/next slide previews/);assert.match(help,lang==='ja'?/発表者ノート/:/speaker notes/);assert.match(help,lang==='ja'?/操作情報/:/control data/)}
+  if(presentation){assert.match(help,lang==='ja'?/低解像度プレビュー/:lang==='zh'?/低分辨率的当前\/下一页预览/:/low-resolution current\/next slide previews/);assert.match(help,lang==='ja'?/発表者ノート/:lang==='zh'?/演讲者备注/:/speaker notes/);assert.match(help,lang==='ja'?/操作情報/:lang==='zh'?/操作信息/:/control data/)}
   else assert.match(help,lang==='ja'?/接続相手へ直接/:/directly to the peer/);
  });
 }

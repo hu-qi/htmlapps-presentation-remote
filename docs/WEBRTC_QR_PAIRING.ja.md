@@ -154,7 +154,7 @@ pairing.destroy();
 
 | option | デフォルト | 内容 |
 | --- | --- | --- |
-| `language` | `'ja'` | `'ja'` / `'en'` |
+| `language` | `'ja'` | `'ja'` / `'en'` / `'zh'` |
 | `iceGatherTimeoutMs` | `15000` | ICE gathering完了待ち上限 |
 | `answerAutoRetryLimit` | `3` | 接続前Answer自動再生成回数 |
 | `qrChunkSize` | `175` | QR 1ページあたりの文字数 |

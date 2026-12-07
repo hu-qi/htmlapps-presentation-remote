@@ -3,7 +3,7 @@
   "name": "Presentation Remote",
   "nameJa": "プレゼンテーションリモート",
   "slug": "presentation-remote",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "description": "Open a local PPTX or PDF and control it from a phone with direct WebRTC, slide previews, and speaker notes.",
   "descriptionJa": "手元のPPTX / PDFをブラウザーで開き、現在・次スライドのプレビューや発表者ノートを見ながらスマホからWebRTCで操作するプレゼンツールです。",
   "defaultLanguage": "auto",

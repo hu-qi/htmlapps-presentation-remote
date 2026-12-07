@@ -4,9 +4,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Single HTML](https://img.shields.io/badge/distribution-single%20HTML-0ea5e9)](https://ttomohisa.github.io/htmlapps-presentation-remote/)
 
-[日本語版 README](README.ja.md)
+[日本語版 README](README.ja.md) · [简体中文版 README](README.zh.md)
 
-Current release: **v1.1.3**. See [CHANGELOG.md](CHANGELOG.md) for release changes.
+Current release: **v1.2.0**. See [CHANGELOG.md](CHANGELOG.md) for release changes.
 
 A browser-based presentation tool that opens a local PPTX or PDF on your computer and lets you control it from a phone over direct WebRTC. The source presentation is not uploaded to a server.
 

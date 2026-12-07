@@ -21,6 +21,7 @@ It provides:
 - Delayed joining-side Answer creation: prepare the host reply scanner first, then start Answer/ICE work.
 - Automatic fresh-Answer generation after pre-connect ICE failures.
 - Default reliable DataChannel plus hooks for application-specific channel layouts.
+- Simplified Chinese (`zh`) copy for the pairing UI in addition to Japanese and English.
 
 It requires the pinned QR assets from `examples/dependencies.webrtc-qr.json`. Do not paste the third-party minified bundles into the application source.
 

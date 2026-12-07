@@ -21,6 +21,7 @@
 - 参加端末のAnswer生成を遅延し、ホストの返答QRカメラを先に準備するフロー。
 - 接続前ICE失敗時の新しいAnswer QR自動再生成。
 - 標準reliable DataChannelと、アプリ固有channel構成の拡張hook。
+- 日本語・英語に加え、簡体字中国語（`zh`）の画面文言に対応。
 
 `examples/dependencies.webrtc-qr.json` の固定QR依存を使います。第三者minified bundleをアプリ本体へ直接貼り付けないでください。
 
